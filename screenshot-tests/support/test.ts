@@ -69,12 +69,14 @@ export const test = base.extend({
 // `-g` matches substrings: `-g dark` also selects bootstrap's `darkly`, use
 // `-g "dark( ›|$)"` for the dark mode.
 // The apps come from apps.config, so specs never build the matrix themselves.
+// `apps` limits the test to those adapters, for a check of one adapter's rules.
 export function testEachTheme(
   title: string,
   body: (cell: ThemeCell) => Promise<void>,
-  options: { timeout?: number } = {}
+  options: { timeout?: number; apps?: readonly string[] } = {}
 ): void {
   for (const app of selectedApps()) {
+    if (options.apps && !options.apps.includes(app.id)) continue;
     // The describe keeps titles unique within a file: bootstrap and shadcn
     // both have a `default` theme.
     test.describe(app.id, { tag: appTag(app.id) }, () => {
