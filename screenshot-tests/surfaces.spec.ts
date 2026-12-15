@@ -9,16 +9,21 @@ import { testEachTheme, expect, compareScreenshot, waitForSettledLayout } from "
  * shows whatever the host puts behind it (a page, a <Card>). The basic header
  * and the TOC must not paint --background over that, which shows as a darker
  * band on a --card host in dark mode. Floating lists (the TOC menu on a narrow
- * screen) use --popover, like shadcn's Popover. The Next and Complete captures
- * guard the buttons' label contrast.
+ * screen) use --popover, like shadcn's Popover.
+ *
+ * One cell is enough: the shadcn styles change only --radius, never a colour,
+ * and in light mode --background, --card and --popover are the same white, so
+ * a wrong fill shows in dark mode only. The Next and Complete buttons, contrast
+ * included, are in every cell of pages.spec.ts.
  */
 const SURVEY = ".sd-root-modern";
+const CELL = { apps: ["shadcn"], themes: ["base-rhea"], modes: ["dark"] } as const;
 
 /**
  * The all-questions route puts the survey straight on the --background page,
  * where a surface that wrongly paints --background leaves the same pixels.
  * Painting the survey's root with --card, as a <Card> host would, makes such a
- * fill show as a band wherever --card and --background differ (dark mode).
+ * fill show as a band.
  */
 async function hostOnCard(page: Page): Promise<void> {
   await page.addStyleTag({ content: `${SURVEY} { background-color: var(--card); }` });
@@ -40,9 +45,8 @@ testEachTheme(
       survey.locator(".sv_progress-toc:not(.sv_progress-toc--mobile)"),
       name("surfaces-toc")
     );
-    await compareScreenshot(page, survey.getByRole("button", { name: "Next" }).first(), name("surfaces-next"));
   },
-  { apps: ["shadcn"] }
+  CELL
 );
 
 testEachTheme(
@@ -53,8 +57,6 @@ testEachTheme(
     await hostOnCard(page);
     const survey = page.locator(SURVEY).first();
 
-    await compareScreenshot(page, survey.locator(".sd-container-modern__title"), name("mobile-surfaces-header"));
-
     // On a narrow screen the TOC is a button that opens the page list as a sheet.
     await survey.locator(".sv_progress-toc--mobile").click();
     const sheet = page.locator(".sv-popup--menu-tablet, .sv-popup--menu-phone").filter({ visible: true });
@@ -62,26 +64,5 @@ testEachTheme(
     await waitForSettledLayout(page);
     await compareScreenshot(page, sheet.locator(".sv-popup__container"), name("mobile-surfaces-toc-menu"));
   },
-  { apps: ["shadcn"] }
-);
-
-testEachTheme(
-  "survey complete button",
-  async ({ page, open, name }) => {
-    await open("checkout");
-    const survey = page.locator(SURVEY).first();
-    const prefill = survey.getByRole("button", { name: "Prefill demo data" });
-    const next = survey.getByRole("button", { name: "Next" });
-    const complete = survey.getByRole("button", { name: "Complete" });
-
-    // Fill each page and move on until the last page shows the primary button.
-    for (let step = 0; step < 10 && !(await complete.isVisible()); step++) {
-      await prefill.click();
-      await next.click();
-    }
-    await expect(complete).toBeVisible();
-    await waitForSettledLayout(page);
-    await compareScreenshot(page, complete, name("surfaces-complete"));
-  },
-  { apps: ["shadcn"] }
+  CELL
 );
