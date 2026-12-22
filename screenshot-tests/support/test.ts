@@ -29,8 +29,8 @@ export type ThemeRun = {
   /** Open a demo route in this theme/mode and wait until it settles. */
   open: (pageId: PageId) => Promise<void>;
   /**
-   * Baseline name for this cell: "claims-1" → "flatly-claims-1.png" in light,
-   * "flatly-dark-claims-1.png" in dark. Light keeps its historical names.
+   * Baseline name for this cell: "intake-1" → "flatly-intake-1.png" in light,
+   * "flatly-dark-intake-1.png" in dark. Light keeps its historical names.
    */
   name: (basename: string) => string;
 };
@@ -69,19 +69,28 @@ export const test = base.extend({
 // `-g` matches substrings: `-g dark` also selects bootstrap's `darkly`, use
 // `-g "dark( ›|$)"` for the dark mode.
 // The apps come from apps.config, so specs never build the matrix themselves.
+// `apps`, `themes` and `modes` narrow the matrix, for a check of one adapter's
+// rules that more cells would only repeat.
 export function testEachTheme(
   title: string,
   body: (cell: ThemeCell) => Promise<void>,
-  options: { timeout?: number } = {}
+  options: {
+    timeout?: number;
+    apps?: readonly string[];
+    themes?: readonly string[];
+    modes?: readonly ColorMode[];
+  } = {}
 ): void {
   for (const app of selectedApps()) {
+    if (options.apps && !options.apps.includes(app.id)) continue;
     // The describe keeps titles unique within a file: bootstrap and shadcn
     // both have a `default` theme.
     test.describe(app.id, { tag: appTag(app.id) }, () => {
       if (options.timeout) test.describe.configure({ timeout: options.timeout });
 
-      for (const mode of COLOR_MODES) {
+      for (const mode of options.modes ?? COLOR_MODES) {
         for (const theme of themeMatrix(app)) {
+          if (options.themes && theme !== null && !options.themes.includes(theme)) continue;
           const cellTitle = [title, mode, theme].filter(Boolean).join(" › ");
 
           test(cellTitle, async ({ page }, testInfo) => {

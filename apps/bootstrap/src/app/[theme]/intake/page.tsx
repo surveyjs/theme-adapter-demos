@@ -19,9 +19,9 @@ import { FormMetricsFooter } from "@/components/FormMetricsFooter";
 // The footer's figures live in src/content/formMetrics.ts — the single source
 // of truth this page deliberately does NOT duplicate.
 
-export default function ClaimsPage() {
+export default function IntakePage() {
   return (
-    <div className="claims-page row g-4">
+    <div className="intake-page row g-4">
       <div className="col-lg-6">
         <SurveyForm
           schema={medicalFormSchema}

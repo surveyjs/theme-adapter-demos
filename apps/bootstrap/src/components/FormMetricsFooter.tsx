@@ -1,5 +1,5 @@
 /**
- * "Code cost" comparison footer rendered ONCE below both /claims columns.
+ * "Code cost" comparison footer rendered ONCE below both /intake columns.
  *
  * Pure presentational host chrome — no SurveyJS involvement. It folds the two
  * forms' metrics into a single side-by-side table (SurveyJS vs Native Bootstrap)

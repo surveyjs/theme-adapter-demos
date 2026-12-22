@@ -19,9 +19,9 @@ import { FormMetricsFooter } from "@/components/FormMetricsFooter";
 // The footer's figures live in src/content/formMetrics.ts — the single source
 // of truth this page deliberately does NOT duplicate.
 
-export default function ClaimsPage() {
+export default function IntakePage() {
   return (
-    <div className="claims-page grid items-start gap-6 lg:grid-cols-2">
+    <div className="intake-page grid items-start gap-6 lg:grid-cols-2">
       <SurveyForm
         schema={medicalFormSchema}
         completedMessage="Thank you. Your intake form has been submitted."

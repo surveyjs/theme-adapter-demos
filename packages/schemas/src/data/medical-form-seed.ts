@@ -5,7 +5,7 @@ import type { SurveyData } from "../types";
  *
  * Keyed by the medical-form question names so it can drop straight into a live
  * SurveyModel (via `survey.mergeData`) AND map field-for-field onto the native
- * column's controlled state — both columns on the Claims route share THIS one
+ * column's controlled state — both columns on the Intake route share THIS one
  * object, so the SurveyJS form and its hand-built twin prefill to identical
  * answers. Renderer-agnostic: depends on nothing but `SurveyData`.
  *

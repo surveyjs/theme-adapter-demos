@@ -8,14 +8,14 @@ const MIN_DIFF_PIXELS = 2;
 const CREATOR = ".svc-creator, .svc-full-container, .svc-tab-designer";
 const SURVEYJS = ".sd-theme-root";
 
-testEachTheme("mobile claims", async ({ page, open, name }) => {
+testEachTheme("mobile intake", async ({ page, open, name }) => {
   await page.setViewportSize({ width: 400, height: 2000 });
 
-  await open("claims");
-  await compareScreenshot(page, SURVEYJS, name("mobile-claims-surveyjs-1"), {
+  await open("intake");
+  await compareScreenshot(page, SURVEYJS, name("mobile-intake-surveyjs-1"), {
     maxDiffPixels: RADIO_ARC_BUDGET,
   });
-  await compareScreenshot(page, ".native-controls", name("mobile-claims-native-controls-1"), {
+  await compareScreenshot(page, ".native-controls", name("mobile-intake-native-controls-1"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 });

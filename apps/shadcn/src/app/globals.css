@@ -9,7 +9,7 @@
    `embedded:` hides the sidebar and burger inside an iframe;
    `hide-sidebar:` does the same for `?sidebar=0`;
    `hide-header:` hides the top bar for `?header=0`;
-   `hide-footer:` hides the claims comparison footer for `?footer=0`.
+   `hide-footer:` hides the intake comparison footer for `?footer=0`.
    CSS, not an effect, so no flash. */
 @custom-variant embedded (&:is(html[data-embedded] *));
 @custom-variant hide-sidebar (&:is(html[data-hide-sidebar] *));
@@ -680,7 +680,7 @@
 /* ──────────────────────────────────────────────────────────────────────────
    survey-core switches to mobile mode by the SURVEY CONTAINER's width, not the
    device's, and the threshold is `--sd-mobile-width` (600px in the base CSS).
-   On claims the form shares the grid with the native column from `lg` up
+   On intake the form shares the grid with the native column from `lg` up
    (Tailwind's 1024px), so its container drops under 600px while the window is
    plainly a desktop. Zero the threshold for that page only, above that
    breakpoint — everywhere else the stock behaviour stands, so a real phone
@@ -690,7 +690,7 @@
    (a falsy value means "no ResizeObserver"), so the value must already be in
    effect by then. Hence it lives here, in the bundled render-blocking sheet,
    and not in the asynchronously loaded /survey-overrides/*.css <link>s.
-   `.claims-page .sd-root-modern` (0,2,0) out-specifies the base rule on
+   `.intake-page .sd-root-modern` (0,2,0) out-specifies the base rule on
    `.sd-root-modern` (0,1,0), so source order cannot matter either.
 
    Known limitation of that read-once: a tablet loaded in portrait and then
@@ -700,13 +700,13 @@
    breakpoint, or dropping the media query for a single low threshold.
    ────────────────────────────────────────────────────────────────────────── */
 @media (width >= 1024px) {
-  .claims-page .sd-root-modern {
+  .intake-page .sd-root-modern {
     --sd-mobile-width: 1px;
     --sjs-element-min-width: 0px;
   }
 }
 @media (width < 1024px) {
-  .claims-page .sd-root-modern {
+  .intake-page .sd-root-modern {
     --sjs-element-min-width: 271.5px;
   }
 }

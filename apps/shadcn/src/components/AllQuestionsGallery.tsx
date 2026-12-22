@@ -44,7 +44,7 @@ export function AllQuestionsGallery() {
   }, [model, readOnly]);
 
   // "Prefill demo data" custom button — same host-level `addNavigationItem`
-  // pattern as SurveyForm on claims/checkout. One click fills the CURRENT
+  // pattern as SurveyForm on intake/checkout. One click fills the CURRENT
   // toolbox page only; `mergeData` keeps anything already entered.
   useEffect(() => {
     const id = "sv-prefill-demo";
