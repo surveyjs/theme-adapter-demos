@@ -18,6 +18,18 @@ const nextConfig = {
     "survey-creator-react",
     "@adapter/schemas",
   ],
+  // `/claims` was renamed to `/intake` (the page is a patient-intake form,
+  // not an insurance claim). External sites still link to the old URL, so
+  // keep it working; Next carries the query string (`?sidebar=0` etc.) over.
+  async redirects() {
+    return [
+      {
+        source: "/claims",
+        destination: "/intake",
+        permanent: true,
+      },
+    ];
+  },
   webpack: (config, { dev }) => {
     // Alias survey-* to local builds in `next dev`, or in `next build` when
     // SURVEYJS_LIBV3 is set; otherwise use the published npm packages.

@@ -11,7 +11,7 @@ import { Button } from "react-bootstrap";
  * left the button unreadable in several themes. The primary button re-themes
  * with the rest of the chrome and matches the native column's "Complete".
  *
- * It lives in its own file on purpose: the /claims "code cost" footer measures
+ * It lives in its own file on purpose: the /intake "code cost" footer measures
  * the form-BUILDING code in each column, so this shared completion chrome is
  * deliberately kept OUT of either form's line count.
  */

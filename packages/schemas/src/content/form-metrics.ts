@@ -1,6 +1,6 @@
 /**
  * Shared content for the "code cost" comparison footer (`FormMetricsFooter`)
- * rendered below the /claims columns in every app.
+ * rendered below the /intake columns in every app.
  *
  * Renderer-agnostic: pure strings + builders, no SurveyJS and no host/CSS
  * framework. Each app owns only its own markup and supplies one config object

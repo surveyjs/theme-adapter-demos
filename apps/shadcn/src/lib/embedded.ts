@@ -18,7 +18,7 @@
  *
  *  - Query params, independent of the frame check. `?sidebar=0` hides that
  *    same navigation (`data-hide-sidebar`). `?header=0` hides the top header
- *    (`data-hide-header`). `?footer=0` hides the claims comparison footer
+ *    (`data-hide-header`). `?footer=0` hides the intake comparison footer
  *    (`data-hide-footer`). Each param can be passed on its own.
  */
 export function embeddedBootstrapScript() {
