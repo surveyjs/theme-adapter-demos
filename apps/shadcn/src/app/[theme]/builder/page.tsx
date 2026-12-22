@@ -3,7 +3,7 @@ import { BuilderCreator } from "@/components/BuilderCreator";
 
 /**
  * Builder route — the SurveyJS V3 Creator mounted against a SHARED schema from
- * `@adapter/schemas` (the same patient-intake definition the Claims route
+ * `@adapter/schemas` (the same patient-intake definition the Intake route
  * renders), so the builder edits the one source of truth rather than a copy.
  *
  * The Creator is styled purely by the existing form-level shadcn adapter: its

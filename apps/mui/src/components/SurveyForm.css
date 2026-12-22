@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────────────────────────
    survey-core switches to mobile mode by the SURVEY CONTAINER's width, not the
    device's, and the threshold is `--sd-mobile-width` (600px in the base CSS).
-   On claims the form shares the grid with the native column from `lg` up (MUI's
+   On intake the form shares the grid with the native column from `lg` up (MUI's
    default 1200px), so its container drops under 600px while the window is
    plainly a desktop. Zero the threshold for that page only, above that
    breakpoint — everywhere else the stock behaviour stands, so a real phone
@@ -10,7 +10,7 @@
    survey-core reads the variable off the survey root ONCE, in its mount effect
    (a falsy value means "no ResizeObserver"), so the value must already be in
    effect by then. Hence this bundled render-blocking sheet and not the
-   asynchronously loaded /survey-overrides/*.css <link>s. `.claims-page
+   asynchronously loaded /survey-overrides/*.css <link>s. `.intake-page
    .sd-root-modern` (0,2,0) out-specifies the base rule on `.sd-root-modern`
    (0,1,0), so source order cannot matter either.
 
@@ -21,14 +21,14 @@
    breakpoint, or dropping the media query for a single low threshold.
    ────────────────────────────────────────────────────────────────────────── */
 @media (width >= 1200px) {
-  .claims-page .sd-root-modern {
+  .intake-page .sd-root-modern {
     --sd-mobile-width: 1px;
     --sjs-element-min-width: 0px;
   }
 }
 
 @media (width < 1200px) {
-  .claims-page .sd-root-modern {
+  .intake-page .sd-root-modern {
     --sjs-element-min-width: 260px;
   }
 } 
