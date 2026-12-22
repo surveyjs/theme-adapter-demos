@@ -29,8 +29,8 @@ export type ThemeRun = {
   /** Open a demo route in this theme/mode and wait until it settles. */
   open: (pageId: PageId) => Promise<void>;
   /**
-   * Baseline name for this cell: "claims-1" → "flatly-claims-1.png" in light,
-   * "flatly-dark-claims-1.png" in dark. Light keeps its historical names.
+   * Baseline name for this cell: "intake-1" → "flatly-intake-1.png" in light,
+   * "flatly-dark-intake-1.png" in dark. Light keeps its historical names.
    */
   name: (basename: string) => string;
 };

@@ -12,7 +12,7 @@
 export type NavId =
   | "checkout"
   | "records"
-  | "claims"
+  | "intake"
   | "builder"
   | "all-questions";
 
@@ -21,7 +21,7 @@ export interface NavItem {
   readonly id: NavId;
   /** Display label in the nav. */
   readonly label: string;
-  /** Theme-agnostic app route path (e.g. `/claims`). */
+  /** Theme-agnostic app route path (e.g. `/intake`). */
   readonly path: string;
   /** One-line description for landing cards / page intros. */
   readonly description: string;
@@ -31,10 +31,10 @@ export interface NavItem {
 
 export const navItems: readonly NavItem[] = [
   {
-    id: "claims",
-    label: "Claims",
-    path: "/claims",
-    description: "Patient intake / medical-insurance form.",
+    id: "intake",
+    label: "Patient Intake",
+    path: "/intake",
+    description: "Patient intake: demographics, insurance, medical history and consent.",
     schemaId: "medical-form",
   },
   {
@@ -72,14 +72,14 @@ export const routes = {
   checkout: "/checkout",
   records: "/records",
   recordDetail: (id: string) => `/records/${id}`,
-  claims: "/claims",
+  intake: "/intake",
   builder: "/builder",
   allQuestions: "/all-questions",
 } as const;
 
 /**
  * Prefix a theme-agnostic page path with the active theme segment.
- * `/` → `/flatly`, `/claims` → `/flatly/claims`.
+ * `/` → `/flatly`, `/intake` → `/flatly/intake`.
  */
 export function themedPath(theme: string, path: string): string {
   if (path === "/" || path === "") return `/${theme}`;
@@ -94,7 +94,7 @@ export function themeFromPathname(pathname: string): string | undefined {
 
 /**
  * Strip the theme segment from a pathname.
- * `/flatly/claims` → `/claims`, `/flatly` → `/`.
+ * `/flatly/intake` → `/intake`, `/flatly` → `/`.
  */
 export function pagePathFromPathname(pathname: string): string {
   const segments = pathname.split("/").filter(Boolean);

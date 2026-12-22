@@ -20,10 +20,10 @@ import { FormMetricsFooter } from "@/components/FormMetricsFooter";
 // The footer's figures live in src/content/formMetrics.ts — the single source
 // of truth this page deliberately does NOT duplicate.
 
-export default function ClaimsPage() {
+export default function IntakePage() {
   return (
     <Box
-      className="claims-page"
+      className="intake-page"
       sx={{
         display: "grid",
         gap: 4,

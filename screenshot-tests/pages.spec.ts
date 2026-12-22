@@ -17,7 +17,7 @@ import {
 const ALL_QUESTIONS_FLAKE_BUDGET = 10;
 
 /**
- * The first claims capture carries the same kind of budget for the bottom arc of
+ * The first intake capture carries the same kind of budget for the bottom arc of
  * the radio decorators (4 pixels over the colour tolerance, 35 pixels touched at
  * all, top arc untouched). It is a raster artefact, not a layout change: on the
  * V3 build the difference appears only once the page has navigated at least once
@@ -35,7 +35,7 @@ const MIN_DIFF_PIXELS = 4;
 const CREATOR = ".svc-creator, .svc-full-container, .svc-tab-designer";
 const SURVEYJS = ".sd-theme-root";
 
-testEachTheme("claims overview", async ({ page, open, name, theme }) => {
+testEachTheme("intake overview", async ({ page, open, name, theme }) => {
   await page.setViewportSize({
     width: 1440,
     height: theme === "lux" ? 1800 : 1300,
@@ -45,84 +45,84 @@ testEachTheme("claims overview", async ({ page, open, name, theme }) => {
   const prefillDemoDataButton = page.getByRole('button', { name: 'Prefill demo data' });
   const completeButton = page.getByRole('button', { name: 'Complete' });
 
-  await open("claims");
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-1"), {
+  await open("intake");
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-1"), {
     maxDiffPixels: RADIO_ARC_BUDGET,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-1"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-1"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await nextButton.nth(0).click();
   await nextButton.nth(1).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-1-error"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-1-error"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-1-error"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-1-error"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await prefillDemoDataButton.nth(0).click();
   await prefillDemoDataButton.nth(1).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-1-prefilled"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-1-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-1-prefilled"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-1-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await nextButton.nth(0).click();
   await nextButton.nth(1).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-2"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-2"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-2"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-2"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await prefillDemoDataButton.nth(0).click();
   await prefillDemoDataButton.nth(1).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-2-prefilled"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-2-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-2-prefilled"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-2-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await nextButton.nth(0).click();
   await nextButton.nth(1).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-3"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-3"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-3"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-3"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await prefillDemoDataButton.nth(0).click();
   await prefillDemoDataButton.nth(1).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-3-prefilled"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-3-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-3-prefilled"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-3-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await nextButton.nth(0).click();
   await completeButton.click();
   await nextButton.nth(0).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-4-error"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-4-error"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-4-error"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-4-error"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 
   await prefillDemoDataButton.nth(0).click();
   await prefillDemoDataButton.nth(1).click();
-  await compareScreenshot(page, SURVEYJS, name("claims-surveyjs-4-prefilled"), {
+  await compareScreenshot(page, SURVEYJS, name("intake-surveyjs-4-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
-  await compareScreenshot(page, ".native-controls", name("claims-native-controls-4-prefilled"), {
+  await compareScreenshot(page, ".native-controls", name("intake-native-controls-4-prefilled"), {
     maxDiffPixels: MIN_DIFF_PIXELS,
   });
 });

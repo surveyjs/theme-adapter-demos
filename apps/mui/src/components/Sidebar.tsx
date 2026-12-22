@@ -22,7 +22,7 @@ import { navItems, type NavId } from "@adapter/schemas";
  * icon mapping (pure host chrome) is app-local.
  */
 const ICONS: Record<NavId, SvgIconComponent> = {
-  claims: AssignmentIcon,
+  intake: AssignmentIcon,
   checkout: ShoppingCartCheckoutIcon,
   records: TableChartIcon,
   builder: BuildIcon,

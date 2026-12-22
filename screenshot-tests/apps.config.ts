@@ -10,7 +10,7 @@
  */
 
 export const PAGES = [
-  "claims",
+  "intake",
   "checkout",
   "records",
   "builder",

@@ -21,7 +21,7 @@ import { DEFAULT_STYLE_ID, isVisualStyleId } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<NavId, LucideIcon> = {
-  claims: ClipboardListIcon,
+  intake: ClipboardListIcon,
   checkout: ShoppingCartIcon,
   records: TableIcon,
   builder: WrenchIcon,
