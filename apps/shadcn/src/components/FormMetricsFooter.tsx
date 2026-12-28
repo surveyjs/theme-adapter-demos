@@ -32,9 +32,10 @@ import { FORM_METRICS } from "@/content/formMetrics";
  * not a per-route page header, so it does not violate the "no page header"
  * invariant.
  *
- * Copy is shared across all apps via `@adapter/schemas`; the numbers come from
- * `@/content/formMetrics` (this app's single source of truth) and NOTHING here
- * is hardcoded. This component owns only the shadcn markup.
+ * Comparison copy is shared across all apps via `@adapter/schemas`; the numbers
+ * come from `@/content/formMetrics` (this app's single source of truth) and none
+ * of it is hardcoded. This component owns only the shadcn markup and the closing
+ * shadcn Registry Directory line, which applies to this app alone.
  */
 
 export function FormMetricsFooter() {
@@ -106,6 +107,21 @@ export function FormMetricsFooter() {
 
       <p className="text-muted-foreground mt-4 text-sm italic">
         {FORM_METRICS_CAPTION}
+      </p>
+
+      <p className="text-muted-foreground mt-2 text-sm">
+        Add a SurveyJS form to your shadcn app:{" "}
+        <code className="bg-muted text-foreground inline-block max-w-full rounded px-1.5 py-0.5 font-mono text-xs">
+          npx shadcn@latest add @surveyjs/survey-form
+        </code>{" "}
+        <a
+          className="underline underline-offset-2"
+          href="https://ui.shadcn.com/docs/directory?q=surveyjs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View in the shadcn directory
+        </a>
       </p>
     </details>
   );
