@@ -1,0 +1,61 @@
+{
+  "pages": [
+    {
+      "name": "page1",
+      "elements": [
+        {
+          "type": "panel",
+          "name": "titledPanel",
+          "title": "Panel with title",
+          "elements": [
+            {
+              "type": "text",
+              "name": "titledPanelQuestion",
+              "title": "Question"
+            }
+          ]
+        },
+        {
+          "type": "panel",
+          "name": "untitledPanel",
+          "elements": [
+            {
+              "type": "text",
+              "name": "untitledPanelQuestion",
+              "title": "Question"
+            }
+          ]
+        },
+        {
+          "type": "matrix",
+          "name": "titledMatrix",
+          "title": "Matrix with title",
+          "columns": ["Column 1", "Column 2"],
+          "rows": ["Row 1", "Row 2"]
+        },
+        {
+          "type": "matrix",
+          "name": "hiddenTitleMatrix",
+          "title": "Matrix with hidden title",
+          "titleLocation": "hidden",
+          "columns": ["Column 1", "Column 2"],
+          "rows": ["Row 1", "Row 2"]
+        },
+        {
+          "type": "paneldynamic",
+          "name": "hiddenTitleDynamicPanel",
+          "title": "Dynamic panel with hidden title",
+          "titleLocation": "hidden",
+          "panelCount": 1,
+          "templateElements": [
+            {
+              "type": "text",
+              "name": "dynamicPanelQuestion",
+              "title": "Question"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
